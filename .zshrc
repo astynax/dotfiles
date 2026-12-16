@@ -31,6 +31,10 @@ if [[ $- == *i* ]]; then
         export PS1="%d %# "
     fi
 
+    if type -p "zoxide" > /dev/null; then
+        eval "$(zoxide init zsh)"
+    fi
+
     if type -p "fzf" > /dev/null; then
         export FZF_DEFAULT_OPTS_FILE="$HOME/.config/.fzfrc"
         source "$HOME/.local/share/zsh/site-functions/_fzf"
