@@ -732,52 +732,6 @@ of the original line in the beginning of the new one."
   :config
   (auto-dark-mode t))
 
-;;;; window sizing
-(def-package my/window-sizing
-  :preface
-  (defhydra hydra-window-sizing (:hint nil)
-    "
-^Window sizing^
-^ ^ _i_ ^ ^ _+_:balance
-_j_ ^ ^ _l_ _=_:equalize
-^ ^ _k_ ^ ^ _q_:quit mode
-"
-    ("j" shrink-window-horizontally)
-    ("l" enlarge-window-horizontally)
-    ("i" shrink-window)
-    ("k" enlarge-window)
-    ("+" balance-windows)
-    ("=" balance-windows-area)
-    ("q" nil))
-
-  :bind
-  ("C-x 4 w" . 'hydra-window-sizing/body))
-
-;;;; Window switching
-(use-package ace-window
-  :bind
-  ("M-o" . ace-window)
-
-  :custom
-  (aw-scope 'frame))
-
-;;;; Window rotation
-(use-package rotate
-  :after (hydra ace-window)
-
-  :preface
-  (defhydra hydra-rotate ()
-    "Rotate"
-    ("4" rotate-window "Rotate")
-    ("l" rotate-layout "Layout")
-    ("o" ace-swap-window "Swap")
-    ("q" nil "Cancel"))
-
-  :bind
-  (:map
-   mode-specific-map
-   ("4" . 'hydra-rotate/body)))
-
 ;;;; Fullframe
 (use-package fullframe
   :config
@@ -2332,6 +2286,10 @@ https://github.com/magit/magit/issues/460 (@cpitclaudel)."
 
   :config
   (unbind-key "<tab>" 'corfu-map))
+
+(setup-package completion-preview
+  :hook
+  (after-init . global-completion-preview-mode))
 
 ;; TODO: remove someday (now it is necessary for the cabal & elpy)
 (use-package company
