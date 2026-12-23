@@ -3235,7 +3235,41 @@ of the file that MPD is playing now."
       (when (eq major-mode 'elpher-mode)
         (let ((url (my/elpher-proxy-url (elpher-info-current))))
           (if EXT (eww-browse-with-external-browser url)
-            (eww-browse-url url t)))))))
+            (eww-browse-url url t)))))
+
+    (defun my/elpher-persist ()
+      "Capture the current Eplher's page."
+      (interactive)
+      (if (eq major-mode 'elpher-mode)
+          (let* ((address (elpher-address-to-url
+                           (elpher-page-address elpher-current-page)))
+                 (title (string-trim
+                         (save-excursion
+                           (beginning-of-buffer)
+                           (buffer-substring-no-properties
+                            (line-beginning-position)
+                            (line-end-position)))))
+                 (content (buffer-string))
+                 (org-capture-templates
+                  `(("x" "Read later" entry
+                     (file "~/org/smol-inbox.org")
+                     ,(format "
+* %s [[%s][%s]]
+
+#+BEGIN_QUOTE
+
+%s
+
+#+END_QUOTE
+"
+                              (format-time-string "[%Y-%m-%d %H:%M:%S]")
+                              address
+                              title
+                              content)
+                     :immediate-finish t))))
+            (org-capture nil "x")
+            (message "Captured %s" address))
+        (message "Not in Elpher mode!")))))
 
 ;;; Finalization
 ;; restore GC-limit after timeout
