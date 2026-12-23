@@ -2780,7 +2780,15 @@ https://github.com/magit/magit/issues/460 (@cpitclaudel)."
     (add-to-list 'org-attach-commands
                  (list '(?I)
                        #'my/attach-clipboard-image
-                       "Save image in clipboard as PNG and attach it"))))
+                       "Save image in clipboard as PNG and attach it")))
+
+  (def-package my--org-hyperbole
+    :after (org hyperbole)
+    :config
+    (setq action-key-eol-function
+          #'(lambda ()
+              (when (hsys-org-mode-p)
+                (org-meta-return))))))
 
 (put 'org-default-notes-file 'safe-local-variable #'stringp)
 (put 'org-export-use-babel 'safe-local-variable #'null)
