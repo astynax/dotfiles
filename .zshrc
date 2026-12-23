@@ -25,22 +25,28 @@ if [[ $- == *i* ]]; then
 
     zstyle ':completion:*' menu select
 
-    if [[ "$TERM" != "dumb" ]]; then
-        source <(/usr/local/bin/starship init zsh --print-full-init)
+    function _have () {
+        type -p "$1" > /dev/null
+    }
+
+    if [[ "$TERM" != "dumb" ]] && _have "starship"; then
+        source <(starship init zsh --print-full-init)
     else
         export PS1="%d %# "
     fi
 
-    if type -p "zoxide" > /dev/null; then
+    if _have "zoxide"; then
         eval "$(zoxide init zsh)"
     fi
 
-    if type -p "fzf" > /dev/null; then
+    if _have "fzf"; then
         export FZF_DEFAULT_OPTS_FILE="$HOME/.config/.fzfrc"
         source "$HOME/.local/share/zsh/site-functions/_fzf"
     fi
 
-    source ~/.orbstack/shell/init.zsh 2>/dev/null || true
+    if [[ -f "$HOME/.orbstack/shell/init.zsh" ]]; then
+        source "$HOME/.orbstack/shell/init.zsh"
+    fi
 
     alias ll="eza --icons -l"
     alias ls=eza
@@ -65,7 +71,7 @@ if [[ $- == *i* ]]; then
     autoload -Uz p
     autoload -Uz uv-try
 
-    function wttr() {
+    function wttr () {
         curl 'wttr.in/yerevan?T&lang=en'
     }
 
