@@ -1,4 +1,4 @@
-export DICTIONARY=russian-aot,en_US
+export DICTIONARY=ru_RU,en_US-large
 
 export LANGUAGE=en_US.UTF-8
 export LANG=en_US.UTF-8

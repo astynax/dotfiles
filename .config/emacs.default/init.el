@@ -2539,10 +2539,7 @@ https://github.com/magit/magit/issues/460 (@cpitclaudel)."
   (setq-default
    ispell-dictionary
    (or (getenv "DICTIONARY")
-       ;; TODO: generalize?
-       (if my/macos?
-           "russian-aot,en_US"
-         "ru_RU,en_US")))
+       "ru_RU,en_US"))
 
   ;; TODO: quickfix for the MacOS when Emacs runs outside of terminal
   (unless (getenv "LANG")
