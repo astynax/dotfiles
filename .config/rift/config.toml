@@ -1,0 +1,95 @@
+# Look at /usr/local/share/rift/rift.default.toml for rererence
+
+[settings]
+animate = false
+
+focus_follows_mouse = false
+mouse_follows_focus = false
+mouse_hides_on_focus = false
+
+hot_reload = true
+
+[settings.layout]
+mode = "stack"
+window_insertion_point = "next_to_selection"
+
+[settings.layout.stack]
+stack_offset = 0.0
+default_orientation = "horizontal"
+
+[settings.ui.menu_bar]
+enabled = true
+mode = "all"
+active_label = "index"
+display_style = "label"
+
+[settings.ui.stack_line]
+horiz_placement = "top"
+vert_placement = "left"
+thickness = 28.0
+
+[settings.gestures]
+enabled = false
+
+[settings.drag_drop]
+enabled = false
+
+[virtual_workspaces]
+mode = "per_display"
+enabled = true
+
+[modifier_combinations]
+mod = "MetaRight"
+
+[keys]
+"mod + Z" = "toggle_space_activated"
+
+"mod + Left" = { move_focus = "left" }
+"mod + Down" = { move_focus = "down" }
+"mod + Up" = { move_focus = "up" }
+"mod + Right" = { move_focus = "right" }
+
+"mod + Shift + Left" = { move_node = "left" }
+"mod + Shift + Down" = { move_node = "down" }
+"mod + Shift + Up" = { move_node = "up" }
+"mod + Shift + Right" = { move_node = "right" }
+
+"mod + 1" = { switch_to_workspace = 0 }
+"mod + 2" = { switch_to_workspace = 1 }
+"mod + 3" = { switch_to_workspace = 2 }
+"mod + 4" = { switch_to_workspace = 3 }
+
+"mod + Shift + 1" = { move_window_to_workspace = 0 }
+"mod + Shift + 2" = { move_window_to_workspace = 1 }
+"mod + Shift + 3" = { move_window_to_workspace = 2 }
+"mod + Shift + 4" = { move_window_to_workspace = 3 }
+
+#"mod + Tab" = "switch_to_last_workspace"
+
+"mod + Alt + Left" = { join_window = "left" }
+"mod + Alt + Right" = { join_window = "right" }
+"mod + Alt + Up" = { join_window = "up" }
+"mod + Alt + Down" = { join_window = "down" }
+"mod + Comma" = "toggle_stack"
+"mod + Slash" = "toggle_orientation"
+"mod + Shift + U" = "unjoin_windows"
+
+"mod + Shift + Space" = { toggle_window_floating = { center = true, size = "smart" } }
+"mod + F" = "toggle_fullscreen"
+"mod + Shift + Ctrl + Space" = "toggle_focus_floating"
+
+"mod + Equal" = "resize_window_grow"
+"mod + Minus" = "resize_window_shrink"
+
+"mod + Ctrl + Left" = { focus_display = "left" }
+"mod + Ctrl + Down" = { focus_display = "down" }
+"mod + Ctrl + Up" = { focus_display = "up" }
+"mod + Ctrl + Right" = { focus_display = "right" }
+"mod + Ctrl + Shift + Up" = { move_window_to_display = { selector = "up" } }
+"mod + Ctrl + Shift + Down" = { move_window_to_display = { selector = "down" } }
+"mod + Ctrl + Shift + Left" = { move_window_to_display = { selector = "left" } }
+"mod + Ctrl + Shift + Right" = { move_window_to_display = { selector = "right" } }
+
+"mod + Ctrl + D" = "debug" # prints layout tree
+"mod + Ctrl + S" = "serialize"
+"mod + Ctrl + Q" = "save_and_exit"
