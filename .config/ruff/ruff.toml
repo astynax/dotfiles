@@ -1,0 +1,9 @@
+fix = true
+
+[lint]
+select = ["ALL"]
+ignore = [
+    "CPY001",  # copyright doesn't bother me usually
+    "T201",  # I use 'print()' in my scripts
+    "D203", "D213",  # conflicting stuff
+]
