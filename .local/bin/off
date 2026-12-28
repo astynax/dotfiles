@@ -1,6 +1,0 @@
-#!/bin/sh
-
-# A shortcut for fast poweroff
-if zenity --question --text="Turn power off?" --default-cancel; then
-    shutdown -P now &
-fi

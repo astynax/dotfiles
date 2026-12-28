@@ -1,8 +1,0 @@
-#!/bin/sh
-
-FILE="$(pwd)/Dockerfile"
-if [ ! -f "$FILE" ]; then
-    echo "Dockerfile not found!"
-else
-    podman run --rm -i hadolint/hadolint < "$FILE"
-fi

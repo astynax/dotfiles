@@ -1,5 +1,0 @@
-#!/bin/sh
-
-# Grabs a selected area to the clipboard (via scrot & xclip)
-flameshot gui --path /tmp
-
