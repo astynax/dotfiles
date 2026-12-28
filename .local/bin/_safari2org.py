@@ -26,7 +26,7 @@ def transform(prefix: str) -> None:
     or headings. May also contain any number of leading spaces.
     """
     for title, link, *_ in batched(sys.stdin.readlines(), 3):
-        print(f"{prefix} [[{link.strip()}][{title.strip()}]]")  # noqa: T201
+        print(f"{prefix} [[{link.strip()}][{title.strip()}]]")
 
 
 if __name__ == "__main__":

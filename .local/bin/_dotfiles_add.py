@@ -1,6 +1,5 @@
 #!/usr/bin/env -S uv run
 
-import logging
 import os
 import sys
 from argparse import ArgumentParser
@@ -8,15 +7,19 @@ from pathlib import Path
 from typing import Never
 
 REPO_DIR = ".dotfiles.git"
-logger = logging.getLogger(__name__)
 
 
 def _die(message: str) -> Never:
-    logger.error(message)
+    print(message, file=sys.stderr)
     sys.exit(1)
 
 
-def main(source_raw: str, *, dry_run: bool = False) -> None:
+def main(  # noqa: C901
+    source_raw: str,
+    *,
+    quiet: bool = False,
+    dry_run: bool = False,
+) -> None:
     source = Path(source_raw).absolute()
     if not source.exists():
         _die(f"Path doesn't exist: {source}")
@@ -34,17 +37,21 @@ def main(source_raw: str, *, dry_run: bool = False) -> None:
         _die("Only can add paths those are under your HOME")
     subpath = source.relative_to(home)
     move_to = repo / subpath
+    if move_to.exists():
+        _die("Cannot replace an existing file in repo: {move_to}")
+
     link_dest = Path("../" * (len(subpath.parents) - 1)) / REPO_DIR / subpath
-    link = Path(source.name)
-    if dry_run:
-        logger.info("mv %s %s", source, move_to)
-        logger.info("cd %s", source.parent)
-        logger.info("ln -s %s %s", link_dest, link)
-    else:
+
+    if not quiet:
+        print(f"Moving {source} to {move_to}")
+    if not dry_run:
         move_to.parent.mkdir(parents=True, exist_ok=True)
         source.move(move_to)
-        os.chdir(source.parent)
-        link.symlink_to(link_dest)
+
+    if not quiet:
+        print(f"Linking {link_dest} to {source}")
+    if not dry_run:
+        source.symlink_to(link_dest)
 
 
 if __name__ == "__main__":
@@ -52,7 +59,7 @@ if __name__ == "__main__":
         description="Moves a dotfile into the repo and symlinks it back",
     )
     ap.add_argument("source", type=str, metavar="EXISTING_PATH")
+    ap.add_argument("-q", "--quiet", action="store_true", default=False)
     ap.add_argument("--dry-run", action="store_true", default=False)
     args = ap.parse_args()
-    logger.setLevel(logging.INFO)
-    main(args.source, dry_run=args.dry_run)
+    main(args.source, quiet=args.quiet, dry_run=args.dry_run)
